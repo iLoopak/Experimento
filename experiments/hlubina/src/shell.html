@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#041325">
+<title>Hlubina · Experimento</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23061833'/%3E%3Cpath d='M6 38Q21 13 32 33T58 30' fill='none' stroke='%2370fbea' stroke-width='5'/%3E%3Ccircle cx='32' cy='33' r='6' fill='%23ffcb61'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body data-phase="title">
+<main id="stage">
+  <canvas id="water" aria-hidden="true"></canvas>
+  <canvas id="creatures" aria-hidden="true"></canvas>
+  <canvas id="echo" aria-label="Táhni ze zlatého světla přes ostatní body. Klávesnicí zvol výšku šipkami nahoru a dolů, Enterem potvrď."></canvas>
+  <div id="grain"></div>
+  <div class="tools">
+    <button id="still" class="icon" aria-label="Omezit pohyb" aria-pressed="false" title="Omezit pohyb">
+      <svg viewBox="0 0 24 24"><path d="M2 8q2-4 5 0t5 0 5 0 5 0M2 13q2-4 5 0t5 0 5 0 5 0M2 18q2-4 5 0t5 0 5 0 5 0"/><path class="slash" d="M3 3l18 18"/></svg>
+    </button>
+    <button id="mute" class="icon" aria-label="Vypnout zvuk (M)" aria-pressed="false" title="Zvuk · M">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="slash" d="M16 10l5 5m0-5-5 5"/></svg>
+    </button>
+  </div>
+  <header id="cover">
+    <div class="micro"><svg viewBox="0 0 40 14" class="signature"><path d="M0 7h8l3-4 3 8 4-10 3 12 4-9 4 5 4-2h7"/></svg> EXPERIMENTO &nbsp; / &nbsp; 02</div>
+    <h1><svg viewBox="0 0 436 88" aria-hidden="true">
+      <path d="M4 5v76M48 5v76M4 49C21 53 24 32 48 38M73 5v76h37M121 5v52q0 25 23 25t23-25V5M194 5v76h21c33 0 33-41 0-41h-21 20c27 0 27-35 0-35Z M264 5v76M292 81V5l51 76V5 M365 81l32-76 33 76M376 56q20 7 42-4"/>
+    </svg><span class="sr">Hlubina</span></h1>
+    <p>Nakresli odpověď na volání z hlubin.</p>
+    <button id="go" class="action" disabled><svg viewBox="0 0 24 24"><path d="M5 10l7 7 7-7M5 4l7 7 7-7"/></svg>Ponořit se</button>
+  </header>
+  <section id="progress" hidden aria-label="Postup">
+    <div id="songTitle" class="micro"></div><div id="marks" aria-hidden="true"></div>
+  </section>
+  <footer id="guide" hidden>
+    <p id="prompt" role="status" aria-live="polite"></p>
+    <button id="replay" hidden><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></svg>Zopakovat volání</button>
+  </footer>
+  <div id="end" hidden>
+    <div class="micro">HLUBINA</div>
+    <h2>Odpověděla.</h2>
+    <div class="after">
+      <button id="again" class="action"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Přehrát odpověď</button>
+      <button id="restart"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></svg>Nový ponor</button>
+    </div>
+  </div>
+  <p id="error" role="alert" hidden>Hlubina potřebuje prohlížeč s funkčním WebGL 2. Zkus zapnout hardwarovou akceleraci.</p>
+</main>
+<script type="text/plain" id="licenses"><!--LICENSES--></script>
+<script>/*JS*/</script>
+</body></html>
