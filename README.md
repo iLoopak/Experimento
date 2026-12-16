@@ -4,6 +4,7 @@ Krátké hry a interaktivní experimenty v Three.js. Každý je v jediném soubo
 
 | # | Spustitelný soubor | Co zkusit | Ovládání a zdroje |
 | --- | --- | --- | --- |
+| 06 | [Potok-2.html](Potok-2.html) | Krátká zastávka u vody. | Samostatná verze · 3D · WebGL 2 |
 | 04 | [Mimo-linky.html](Mimo-linky.html) | Ubraň věž. | [Mimo linky](experiments/mimo-linky/) |
 | 03 | [Tecka.html](Tecka.html) | Zastav tečku v kroužku. | [Tečka](experiments/tecka/) |
 | 02 | [Hlubina.html](Hlubina.html) | Nakresli do vody odpověď na volání z hlubin. | [Hlubina](experiments/hlubina/) |
