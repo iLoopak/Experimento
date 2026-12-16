@@ -23,7 +23,7 @@
     .intro{font-size:clamp(1rem,2.1vw,1.3rem);line-height:1.5;color:var(--muted);max-width:31ch;margin:1.2rem 0 0}
     .section-label{color:var(--accent);display:flex;align-items:center;gap:.85rem;margin:.5rem 0 1rem}
     .section-label::after{content:"";height:1px;background:var(--line);flex:1}
-    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:0}
+    .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:0}
     .cards li{min-width:0}
     .card{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;border:1px solid var(--line);background:#1b2117;border-radius:1rem;overflow:hidden}
     .card:hover,.card:focus-visible{border-color:var(--accent)}
@@ -120,6 +120,18 @@
               </g>
             </svg>
             <div class="details"><span class="num mono">04</span><h3 id="name-04">Mimo linky</h3><p class="desc">Rychlá obrana věže v tištěném stylu.</p><span class="go" id="play-04">Hrát <span aria-hidden="true">→</span></span></div>
+          </a>
+        </li>
+        <li>
+          <a class="card" data-experiment href="./Sev-3D.html" aria-labelledby="play-05 name-05">
+            <svg class="art" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="400" height="225" fill="#26353e"/>
+              <rect x="90" y="34" width="220" height="157" rx="3" fill="#eadfc4"/>
+              <rect x="102" y="46" width="196" height="133" rx="1" fill="none" stroke="#998363" stroke-opacity=".55"/>
+              <path d="M200 52v121" stroke="#9b6047" stroke-width="2" stroke-dasharray="4 5"/>
+              <path d="M188 111h24m-12-10v20" stroke="#9b6047" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="details"><span class="num mono">05 · 3D · WebGL 2</span><h3 id="name-05">Šev</h3><p class="desc">Jeden tah. Nejlépe se zvukem.</p><span class="go" id="play-05">Hrát <span aria-hidden="true">→</span></span></div>
           </a>
         </li>
       </ol>
