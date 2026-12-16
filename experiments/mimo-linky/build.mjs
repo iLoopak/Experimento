@@ -1,0 +1,23 @@
+import { readFile,writeFile } from 'node:fs/promises';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {dirname,resolve} from 'node:path';
+import {build} from 'esbuild';
+const here=fileURLToPath(new URL('.',import.meta.url));
+const template=await readFile(new URL('./src/page.html',import.meta.url),'utf8');
+const base=await readFile(new URL('./src/style.css',import.meta.url),'utf8');
+const print=await readFile(new URL('./src/print.css',import.meta.url),'utf8');
+const fontDir=dirname(fileURLToPath(import.meta.resolve('@fontsource-variable/bricolage-grotesque')));
+const fonts=await Promise.all(['latin-ext','latin'].map(f=>readFile(resolve(fontDir,'files/bricolage-grotesque-'+f+'-wght-normal.woff2'))));
+const glyphs=['U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF','U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'];
+const face=fonts.map((buf,i)=>`@font-face{font-family:"Mimo Sans";font-weight:200 800;font-style:normal;font-display:swap;unicode-range:${glyphs[i]};src:url(data:font/woff2;base64,${buf.toString('base64')}) format("woff2")}`).join('');
+const css=base+'\n'+print.replace('/*__TYPE__*/',()=>face);
+const fontLicense=await readFile(resolve(fontDir,'LICENSE'),'utf8');
+const built=await build({entryPoints:[resolve(here,'src/main.mjs')],absWorkingDir:here,bundle:true,write:false,platform:'browser',format:'iife',target:'es2022',minify:true,legalComments:'inline'});
+const js=built.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
+const three=dirname(fileURLToPath(import.meta.resolve('three')));
+const license=await readFile(pathToFileURL(resolve(three,'../LICENSE')),'utf8');
+const output=template.replace('/*__STYLES__*/',()=>css.trim()).replace('/*__GAME__*/',()=>js)
+ .replace('</html>',()=>`<!-- Three.js (bundled dependency)\n${license.trimEnd()}\n\nBricolage Grotesque (SIL Open Font License 1.1)\n${fontLicense.trimEnd()}\n-->\n</html>`);
+const dest=new URL('../../Mimo-linky.html',import.meta.url);
+await writeFile(dest,output);
+console.log('Mimo-linky.html:',Buffer.byteLength(output),'bytes');
