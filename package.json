@@ -1,0 +1,22 @@
+{
+  "name": "posledni-kolecko",
+  "description": "Interaktivní hrací strojek s malou železnicí. | A little railway music box.",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node build.mjs --dev",
+    "start": "node build.mjs --dev",
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "esbuild": "0.28.2"
+  }
+}
