@@ -3,3 +3,6 @@ qa/
 dist/
 .DS_Store
 *.log
+
+# Deployable gallery output
+/site-dist/
