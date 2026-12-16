@@ -4,6 +4,7 @@ Krátké hry a interaktivní experimenty v Three.js. Každý je v jediném soubo
 
 | # | Spustitelný soubor | Co zkusit | Ovládání a zdroje |
 | --- | --- | --- | --- |
+| 03 | [Tecka.html](Tecka.html) | Zastav tečku v kroužku. | [Tečka](experiments/tecka/) |
 | 02 | [Hlubina.html](Hlubina.html) | Nakresli do vody odpověď na volání z hlubin. | [Hlubina](experiments/hlubina/) |
 | 01 | [Posledni-kolecko.html](Posledni-kolecko.html) | Natáhni železniční strojek nebo vrať čas. | [Poslední kolečko](#poslední-kolečko) |
 
@@ -11,10 +12,10 @@ Máš už repozitář na Windows? V jeho složce spusť v PowerShellu:
 
 ```powershell
 git pull --ff-only
-Start-Process .\Hlubina.html
+Start-Process .\Tecka.html
 ```
 
-Pro vývoj obou her stačí jednou spustit `npm ci`. Příkaz `npm run build:hlubina` sestaví Hlubinu, původní `npm run build` sestaví Poslední kolečko. Příkaz `npm test` ověří oba experimenty.
+Pro vývoj stačí jednou spustit `npm ci`. Tečku sestaví `npm run build:tecka`, Hlubinu `npm run build:hlubina` a Poslední kolečko `npm run build`. Všechny experimenty ověří `npm test`.
 
 ## Poslední kolečko
 

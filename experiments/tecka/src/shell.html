@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2e7">
+  <title>Tečka · Experimento</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%23f6f2e7'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%2324212c'/%3E%3C/svg%3E">
+  <style>/*CSS*/</style>
+</head>
+<body data-phase="dot">
+  <main id="game" tabindex="0" aria-label="Tečka, herní plocha. Pohyb ovládáš podržením a puštěním mezerníku nebo dotykem.">
+    <canvas id="back" aria-hidden="true"></canvas>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <canvas id="ink" aria-hidden="true"></canvas>
+    <header>
+      <span class="issue">EXPERIMENTO / 03</span>
+      <h1>TEČKA<span>.</span></h1>
+    </header>
+    <div class="tools">
+      <button id="motion" aria-pressed="false" aria-label="Omezit doprovodný pohyb" title="Omezit doprovodný pohyb">
+        <svg viewBox="0 0 24 24"><path d="M2 8q2-4 5 0t5 0 5 0 5 0M2 15q2-4 5 0t5 0 5 0 5 0"/><path class="slash" d="M3 3l18 18"/></svg>
+      </button>
+      <button id="mute" aria-pressed="false" aria-label="Vypnout zvuk (M)" title="Zvuk · M">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="slash" d="M16 10l5 5m0-5-5 5"/></svg>
+      </button>
+    </div>
+    <div class="words">
+      <p id="stamp" aria-hidden="true"></p>
+      <p id="prompt" role="status" aria-live="polite">Zastav tečku v kroužku.</p>
+      <p id="hint">Podrž mezerník nebo tlačítko myši.</p>
+      <div id="charge" role="progressbar" aria-label="Spojení" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden></div>
+      <button id="restart" hidden><span aria-hidden="true">↺</span> Znovu</button>
+    </div>
+    <p id="warning" hidden role="alert">Tečka potřebuje funkční WebGL 2. Zkus v prohlížeči zapnout hardwarovou akceleraci.</p>
+  </main>
+  <script type="text/plain" id="licenses"><!--LICENSES--></script>
+  <script>/*JS*/</script>
+</body>
+</html>

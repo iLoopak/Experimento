@@ -10,6 +10,7 @@
     "start": "node build.mjs --dev",
     "build": "node build.mjs",
     "build:hlubina": "node experiments/hlubina/build.mjs",
+    "build:tecka": "node experiments/tecka/build.mjs",
     "test": "node --test"
   },
   "dependencies": {
